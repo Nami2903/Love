@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catch me if you can! 😏</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+  <div class="universe" id="universe">
+      <div class="container">
+    
+  <div
+    class="tenor-gif-embed"
+    data-postid="6863508795984743819"
+    data-share-method="host"
+    data-aspect-ratio="1"
+    data-width="100%"
+  >
+    <a href="https://tenor.com/view/mochi-cat-mad-cat-gif-6863508795984743819">Mochi Cat Mad GIF</a>
+  </div>
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+  <h1>Wow. Just wow. 😡</h1>
+  <p>Fine, try to say No. Catch the button if you even can!</p>
+
+  <div class="btn">
+    <a href="yes.html">Yes, I'm yours!</a>
+    <a href="#" id="move-random">No</a>
+  </div>
+</div>
+</div>
+
+    <script>
+      const universe = document.getElementById("universe");
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.setProperty("--x", (Math.random() - 0.5) * 1500 + "px");
+        heart.style.setProperty("--y", (Math.random() - 0.5) * 1500 + "px");
+        heart.style.animationDelay = Math.random() * 10 + "s";
+        universe.appendChild(heart);
+      }
+    </script>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

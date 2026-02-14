@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine's Day Babe</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="universe" id="universe">
+      <div class="container">
+        <div class="tenor-gif-embed" data-postid="22050818" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+          <a href="https://tenor.com/view/mochi-gif-22050818">Mochi Sticker</a>
+        </div>
+        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        
+        <h1>Error 404: Answer Not Found 🙄</h1>
+        <p>A lifetime is a long time, but I promise it'll be fun! Try again?</p>
+
+        <div class="btn">
+          <a href="yes.html">Yes!</a>
+          <a href="no2.html">Still no...</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const universe = document.getElementById("universe");
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.setProperty("--x", (Math.random() - 0.5) * 1500 + "px");
+        heart.style.setProperty("--y", (Math.random() - 0.5) * 1500 + "px");
+        heart.style.animationDelay = Math.random() * 10 + "s";
+        universe.appendChild(heart);
+      }
+    </script>
+  </body>
+</html>

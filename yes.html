@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Forever ❤️</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        .heart {
+            position: fixed;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 2000;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .memory-card {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            z-index: 1000;
+            max-width: 320px;
+            width: 90%;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        .memory-card p {
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            color: #333;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+		.container {
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+    </style>
+</head>
+<body>
+    <div id="overlay"></div>
+
+    <div class="container">
+        <div class="tenor-gif-embed" data-postid="253027946666209433" data-share-method="host" data-aspect-ratio="1.37853" data-width="100%">
+            <a href="https://tenor.com/view/mochi-cat-mochi-and-goma-goma-and-peach-mochi-mochi-peach-cat-gif-gif-253027946666209433">Mochi Cat GIF</a>
+        </div>
+        
+        <h1>Hehehe, I knew you'd say yes! ❤️</h1>
+        <p>You're stuck with me now! I knew you couldn't resist. Best decision ever!</p>
+        
+		
+		<audio id="loveSong" loop>
+                <source src="song.mp3" type="audio/mpeg">
+            </audio>
+			
+        <div class="btn">
+            <button id="start-memories" style="padding: 15px 35px; border-radius: 50px; border: none; background: #ff4d6d; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 5px 15px rgba(255,77,109,0.4);">Click Me, Babe 💋</button>
+        </div>
+    </div>
+
+    <div class="memory-card" id="card1"><img src="photo1.JPG"><p>The best boyfriend ever. ✨</p></div>
+    <div class="memory-card" id="card2"><img src="photo2.jpg"><p>Still obsessed with this look. 😍</p></div>
+    <div class="memory-card" id="card3"><img src="photo3.jpeg"><p>My favorite place is next to you. 🌎</p></div>
+    <div class="memory-card" id="card4"><img src="photo4.jpg"><p>Thank you for choosing me. ❤️</p></div>
+    <div class="memory-card" id="card5"><img src="photo5.jpg"><p>Ready for a lifetime of this? 🏹</p></div>
+
+    <script>
+    let currentCard = 1;
+    const totalCards = 5; 
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+
+    function showNextCard() {
+        const song = document.getElementById('loveSong');
+        
+        // Start music
+        if (song.paused) {
+            song.play().catch(error => {
+                console.log("Audio playback failed:", error);
+            });
+        }
+
+        for(let i=0; i<10; i++) setTimeout(createHeart, i * 100);
+
+        if (currentCard > 1 && currentCard <= totalCards + 1) {
+            const prevCard = document.getElementById('card' + (currentCard - 1));
+            if(prevCard) prevCard.style.display = 'none';
+        }
+        
+        if (currentCard <= totalCards) {
+            document.getElementById('overlay').style.display = 'block';
+            const card = document.getElementById('card' + currentCard);
+            card.style.display = 'block';
+            card.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 8 - 4}deg)`;
+            
+            if (currentCard === totalCards) {
+                confetti({
+                    particleCount: 200,
+                    spread: 100,
+                    origin: { y: 0.6 },
+                    colors: ['#ff4d6d', '#ffffff', '#ffd700']
+                });
+            }
+            currentCard++;
+        } else {
+            song.pause();
+            song.currentTime = 0; // Reset song
+            document.getElementById('overlay').style.display = 'none';
+            document.querySelector('.container').style.display = 'none'; 
+            
+            if(!document.getElementById('final-letter-wrapper')) {
+                const wrapper = document.createElement('div');
+                wrapper.id = "final-letter-wrapper";
+                wrapper.style = "position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 3000; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;";
+                
+                const label = document.createElement('div');
+                label.innerHTML = "<p style='font-family: sans-serif; color: #ff4d6d; line-height: 1.4; font-weight: bold; font-size: 32px; margin: 0;'>A special letter for Adv. Umar Ali</p>" + 
+                                  "<span style='background: #ff4d6d; color: white; padding: 12px 30px; border-radius: 40px; font-size: 24px; margin-top: 15px; display: inline-block; box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);'>Click to read</span>";
+                
+                const letterLink = document.createElement('a');
+                letterLink.href = "letter.html";
+                letterLink.innerHTML = "📩";
+                letterLink.style = "display: inline-block; font-size: 150px; cursor: pointer; text-decoration: none; animation: pulse 1.5s infinite; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); margin-top: 50px; margin-left: 200px;";
+                
+                wrapper.appendChild(label); 
+                wrapper.appendChild(letterLink);
+                document.body.appendChild(wrapper);
+            }
+        }
+    }
+
+    document.getElementById('start-memories').addEventListener('click', showNextCard);
+    document.getElementById('overlay').addEventListener('click', showNextCard);
+    setInterval(createHeart, 600);
+
+</script>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
